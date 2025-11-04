@@ -1,0 +1,248 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Poppins", sans-serif;
+    background-color: #f8f9fb;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Navbar styling */
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 8%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.navbar .logo h1{
+    font-size: 24px;
+    color: #2e67ff;
+}
+
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    position: relative;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding-bottom: 4px;
+}
+
+.nav-links a::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #2e67ff;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover{
+    color: #2e67ff;
+}
+
+.nav-links a.active{
+    color: #2e67ff;
+}
+
+.nav-links a.active::after{
+    width: 100%;
+    background-color: #2e67ff;
+}
+
+.nav-links a:hover::after{
+    width: 100%;
+}
+
+/* Hero Section Styling */
+.hero-section{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 100px 8%;
+    background-color: #f9fbff;
+    min-height: 80vh;
+}
+
+.hero-content{
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1{
+    font-size: 42px;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-content p{
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* Button */
+.hero-content .btn{
+    display: inline-block;
+    background-color: #2e67ff;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.hero-content .btn:hover{
+    background-color: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+/* Hero Image */
+.hero-image{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img{
+    width: 100%;
+    max-width: 550px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer Section */
+.footer-section{
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 80px;
+}
+
+.footer-section p{
+    font-size: 15px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.social-icons{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icons a{
+    color: #f5f5f5;
+    font-size: 18px;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover{
+    color: #2e67ff;
+    transform: translateY(-3px);
+}
+
+@keyframes fadeUp{
+    0%{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* @keyframes fadeIn{
+    from { opacity: 0; }
+    to { opacity: 1; }
+} */
+
+@keyframes zoomFade{
+    from{
+        opacity: 0;
+        transform: scale(1.1);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hero-content{
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+}
+
+.hero-image{
+    opacity: 0;
+    /* animation: fadeIn 1.2s ease forwards;
+    animation-delay: 0.3s; */
+    transform: scale(1.05);
+    width: 100%;
+    animation: zoomFade 1.5s ease forwards;
+}
+
+.hero-content h1{
+    animation-delay: 0.2s;
+}
+
+.hero-content p{
+    animation-delay: 0.4s;
+}
+
+.hero-section a{
+    animation-delay: 0.6s;
+}
+
+/* Responsiveness */
+
+@media (max-width: 768px) and (max-width: 1024px){
+    body{
+        font-size: 16px;
+    }
+
+    .container{
+        
+    }
+
+    .navbar{
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-links{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-icons{
+        margin-top: 10px;
+    }
+}
